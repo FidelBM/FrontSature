@@ -1,0 +1,185 @@
+/* Satellite Catalog Global Styles */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #0B0E14;
+  color: #FFFFFF;
+  font-family: 'Courier New', 'Monaco', 'Consolas', monospace;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 209, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 209, 0.5);
+}
+
+/* Remove default input number arrows */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(0, 255, 209, 0.3);
+  color: #FFFFFF;
+}
+
+/* Leaflet Map Dark Theme Override */
+.leaflet-container {
+  background: #0B0E14 !important;
+  font-family: 'Courier New', monospace !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgba(18, 18, 18, 0.95) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(0, 255, 209, 0.3) !important;
+  border-radius: 4px !important;
+  font-family: 'Courier New', monospace !important;
+}
+
+.leaflet-popup-tip {
+  background: rgba(18, 18, 18, 0.95) !important;
+  border: 1px solid rgba(0, 255, 209, 0.3) !important;
+}
+
+.leaflet-control-zoom a {
+  background: rgba(18, 18, 18, 0.9) !important;
+  color: #00FFD1 !important;
+  border: 1px solid rgba(0, 255, 209, 0.3) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: rgba(0, 255, 209, 0.2) !important;
+  color: #00FFD1 !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(0, 0, 0, 0.7) !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+  font-size: 10px !important;
+}
+
+/* Recharts custom tooltip */
+.recharts-tooltip-wrapper {
+  outline: none !important;
+}
+
+.recharts-default-tooltip {
+  background: rgba(18, 18, 18, 0.95) !important;
+  border: 1px solid rgba(0, 255, 209, 0.3) !important;
+  border-radius: 4px !important;
+  padding: 12px !important;
+  font-family: 'Courier New', monospace !important;
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(0, 255, 209, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 255, 209, 0.6);
+  }
+}
+
+/* Responsive breakpoints */
+@media (max-width: 1400px) {
+  .satellite-card {
+    min-width: 340px !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  header {
+    padding: 16px 5% !important;
+  }
+  
+  .satellite-card {
+    min-width: 320px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 12px 20px !important;
+  }
+  
+  header h1 {
+    font-size: 18px !important;
+  }
+  
+  .satellite-card {
+    min-width: 100% !important;
+  }
+  
+  /* Make detail page single column on mobile */
+  div[style*="gridTemplateColumns: '1fr 1fr'"] {
+    grid-template-columns: 1fr !important;
+  }
+  
+  div[style*="gridTemplateColumns: 'repeat(4, 1fr)'"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 16px !important;
+    letter-spacing: 1px !important;
+  }
+  
+  div[style*="gridTemplateColumns: 'repeat(4, 1fr)'"] {
+    grid-template-columns: 1fr !important;
+  }
+}
